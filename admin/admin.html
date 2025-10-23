@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo - ONG Bastos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+  <!-- === Tela de Login === -->
+  <div id="login" class="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-80">
+      <h2 class="text-2xl font-bold text-center text-red-600 mb-4">Login - Site Protetores de Animais Bastos</h2>
+
+      <input id="usuario" type="text" placeholder="Usuário"
+        class="border p-2 w-full rounded mb-3 focus:outline-none focus:ring-2 focus:ring-red-600">
+
+      <input id="senha" type="password" placeholder="Senha"
+        class="border p-2 w-full rounded mb-4 focus:outline-none focus:ring-2 focus:ring-red-600">
+
+      <button onclick="fazerLogin()"
+        class="bg-red-600 hover:bg-red-700 text-white w-full py-2 rounded font-semibold">
+        Entrar
+      </button>
+
+      <p id="erroLogin" class="text-red-600 text-sm mt-3 text-center hidden">Usuário ou senha incorretos</p>
+    </div>
+  </div>
+
+  <!-- === Painel Administrativo === -->
+  <div id="painel" class="hidden">
+
+    <header class="bg-red-600 text-white py-4 text-center text-xl font-bold">
+      Painel Administrativo - Protetores de Animais Bastos
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md mt-8 space-y-10">
+      
+      <!-- Seção: Eventos -->
+      <section>
+        <h2 class="text-2xl font-bold text-red-600 mb-4">Editar Evento</h2>
+
+        <label class="block mb-2 font-semibold">Imagem do Evento</label>
+        <input id="imagemEvento" type="file" accept="image/*" class="border p-2 w-full rounded">
+        <img id="previewEvento" src="" alt="Prévia da imagem do evento" class="mt-4 rounded shadow w-full hidden">
+
+        <label class="block mt-4 mb-2 font-semibold">Título do Evento</label>
+        <input id="tituloEvento" type="text" class="border p-2 w-full rounded" placeholder="Ex: 7ª CÃOminhada 2025">
+
+        <label class="block mt-4 mb-2 font-semibold">Descrição</label>
+        <textarea id="descricaoEvento" class="border p-2 w-full rounded h-32"
+          placeholder="Digite a descrição do evento"></textarea>
+
+        <button onclick="salvarEvento()"
+          class="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
+          Salvar Alterações
+        </button>
+      </section>
+
+      <hr class="my-8">
+
+      <!-- Seção: Como Doar -->
+      <section>
+        <h2 class="text-2xl font-bold text-red-600 mb-4">Editar Informações de Doação</h2>
+
+        <label class="block mb-2 font-semibold">Imagem da Página "Como Doar"</label>
+        <input id="imagemDoar" type="file" accept="image/*" class="border p-2 w-full rounded">
+        <img id="previewDoar" src="" alt="Prévia da imagem de doação" class="mt-4 rounded shadow w-full hidden">
+
+        <label class="block mt-4 mb-2 font-semibold">Chave PIX</label>
+        <input id="pix" type="text" class="border p-2 w-full rounded" placeholder="Ex: ongbastos@pix.com">
+
+        <label class="block mt-4 mb-2 font-semibold">Dados Bancários</label>
+        <textarea id="banco" class="border p-2 w-full rounded h-24" placeholder="Banco: ..."></textarea>
+
+        <label class="block mt-4 mb-2 font-semibold">Endereço de Entrega</label>
+        <input id="endereco" type="text" class="border p-2 w-full rounded" placeholder="Rua Exemplo, 123 – Bastos/SP">
+
+        <button onclick="salvarDoacao()"
+          class="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
+          Salvar Alterações
+        </button>
+      </section>
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 mt-8 mb-4">
+      © <span id="ano"></span> Protetores de Animais – Bastos
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // === LOGIN ===
+    const usuarioCorreto = "admin";
+    const senhaCorreta = "1234";
+
+    function fazerLogin() {
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+
+      if (usuario === usuarioCorreto && senha === senhaCorreta) {
+        sessionStorage.setItem("logado", "true");
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("painel").classList.remove("hidden");
+      } else {
+        document.getElementById("erroLogin").classList.remove("hidden");
+      }
+    }
+
+    // Mantém login durante a sessão
+    if (sessionStorage.getItem("logado") === "true") {
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("painel").classList.remove("hidden");
+    }
+
+    // === Função para mostrar prévia e salvar imagem ===
+    function previewImage(input, previewId, key) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        localStorage.setItem(key, e.target.result);
+        const img = document.getElementById(previewId);
+        img.src = e.target.result;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("imagemEvento").addEventListener("change", e => {
+      previewImage(e.target, "previewEvento", "imagemEvento");
+    });
+    document.getElementById("imagemDoar").addEventListener("change", e => {
+      previewImage(e.target, "previewDoar", "imagemDoar");
+    });
+
+    // === Carregar dados salvos ===
+    window.onload = () => {
+      document.getElementById("tituloEvento").value = localStorage.getItem("tituloEvento") || "";
+      document.getElementById("descricaoEvento").value = localStorage.getItem("descricaoEvento") || "";
+      document.getElementById("pix").value = localStorage.getItem("pix") || "";
+      document.getElementById("banco").value = localStorage.getItem("banco") || "";
+      document.getElementById("endereco").value = localStorage.getItem("endereco") || "";
+
+      const imgEvento = localStorage.getItem("imagemEvento");
+      if (imgEvento) {
+        const preview = document.getElementById("previewEvento");
+        preview.src = imgEvento;
+        preview.classList.remove("hidden");
+      }
+
+      const imgDoar = localStorage.getItem("imagemDoar");
+      if (imgDoar) {
+        const preview = document.getElementById("previewDoar");
+        preview.src = imgDoar;
+        preview.classList.remove("hidden");
+      }
+    };
+
+    // === Salvar textos ===
+    function salvarEvento() {
+      localStorage.setItem("tituloEvento", document.getElementById("tituloEvento").value);
+      localStorage.setItem("descricaoEvento", document.getElementById("descricaoEvento").value);
+      alert("Evento atualizado com sucesso!");
+    }
+
+    function salvarDoacao() {
+      localStorage.setItem("pix", document.getElementById("pix").value);
+      localStorage.setItem("banco", document.getElementById("banco").value);
+      localStorage.setItem("endereco", document.getElementById("endereco").value);
+      alert("Informações de doação atualizadas!");
+    }
+  </script>
+</body>
+</html>

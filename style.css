@@ -1,0 +1,58 @@
+/* =======================================
+   style.css
+   ======================================= */
+
+/* 🔤 Fonte padrão */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+/* ===============================
+   📱 MENU RESPONSIVO
+   =============================== */
+#menu-mobile {
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+/* Transição de altura para animação suave */
+#menu-mobile.hidden {
+  max-height: 0;
+  padding: 0;
+}
+
+#menu-mobile:not(.hidden) {
+  max-height: 300px; /* Ajuste conforme número de links */
+}
+
+/* Botão do menu hambúrguer */
+#menu-toggle {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* ===============================
+   📱 MEDIA QUERIES
+   =============================== */
+@media (max-width: 900px) {
+  #menu-desktop {
+    display: none;
+  }
+
+  #menu-mobile {
+    display: block;
+  }
+}
+
+@media (min-width: 901px) {
+  #menu-mobile {
+    display: none !important;
+  }
+}

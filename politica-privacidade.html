@@ -1,0 +1,192 @@
+<!-- Cabeçalho -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protetores de Animais Bastos</title>
+  <link rel="icon" type="image/svg+xml" href="img/patinha-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-white text-gray-900">
+
+  <!-- Cabeçalho -->
+  <header class="bg-red-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center py-4">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="img/logo-ong.png" alt="Logo ONG" class="h-16" />
+        <span class="font-bold">Protetores de Animais • Bastos</span>
+      </a>
+
+      <!-- Botão hamburguer (visível apenas em mobile) -->
+      <button id="menu-toggle"
+        class="md:hidden flex flex-col justify-center items-center w-10 h-10 border border-white rounded-lg">
+        <span class="w-6 h-0.5 bg-white mb-1"></span>
+        <span class="w-6 h-0.5 bg-white mb-1"></span>
+        <span class="w-6 h-0.5 bg-white"></span>
+      </button>
+
+      <!-- Menu Desktop -->
+      <nav id="menu-desktop" class="hidden md:block">
+        <ul class="flex gap-6">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="quem-somos.html">Quem Somos</a></li>
+          <li><a href="como-doar.html">Como Doar</a></li>
+          <li><a href="quero-adotar.html">Quero Adotar</a></li>
+          <li><a href="politica-privacidade.html">Política e Privacidade</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Menu Mobile -->
+    <nav id="menu-mobile" class="md:hidden hidden bg-red-700 border-t border-red-500">
+      <ul class="flex flex-col items-center gap-4 py-4">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quem-somos.html">Quem Somos</a></li>
+        <li><a href="como-doar.html">Como Doar</a></li>
+        <li><a href="quero-adotar.html">Quero Adotar</a></li>
+        <li><a href="politica-privacidade.html">Política e Privacidade</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- Fim Cabeçalho -->
+
+
+  <!-- Imagens Flutuantes -->
+  <section class="w-full relative">
+    <div class="relative w-full h-96 overflow-hidden">
+      <div class="relative w-full flex justify-center overflow-hidden">
+        <img src="img/1.png" alt="Foto 1" class="transition-opacity duration-1000 opacity-100">
+        <img src="img/2.png" alt="Foto 2" class="absolute transition-opacity duration-1000 opacity-0">
+        <img src="img/3.png" alt="Foto 3" class="absolute transition-opacity duration-1000 opacity-0">
+      </div>
+
+      <!-- menu de navegação -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
+        <button class="w-3 h-3 rounded-full bg-gray-400 hover:bg-gray-600" data-index="0"></button>
+        <button class="w-3 h-3 rounded-full bg-gray-400 hover:bg-gray-600" data-index="1"></button>
+        <button class="w-3 h-3 rounded-full bg-gray-400 hover:bg-gray-600" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Validação JS -->
+  <script>
+    const sliderImages = document.querySelectorAll('section img');
+    const dots = document.querySelectorAll('section button');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      sliderImages.forEach((img, idx) => {
+        img.style.opacity = idx === index ? '1' : '0';
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('bg-gray-600', idx === index);
+        dot.classList.toggle('bg-gray-400', idx !== index);
+      });
+      currentIndex = index;
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index'));
+        showSlide(index);
+      });
+    });
+
+    setInterval(() => {
+      let nextIndex = (currentIndex + 1) % sliderImages.length;
+      showSlide(nextIndex);
+    }, 3000);
+  </script>
+  <!-- Fim Validação JS -->
+
+  <!-- Corpo da Página -->
+
+  <main class="max-w-4xl mx-auto p-6 space-y-8">
+
+    <section>
+      <h2 class="text-xl font-semibold">I. Introdução</h2>
+      <p>A ONG Protetores de Animais Bastos valoriza a privacidade e a segurança de todos os visitantes do nosso site.
+        Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos os dados pessoais dos
+        usuários, garantindo transparência e confiança.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">II. Coleta de Informações</h2>
+      <p>Coletamos informações fornecidas voluntariamente pelos visitantes, como: Nome, e-mail, telefone e endereço;
+        Informações de cadastro de doadores; Dados enviados por meio de formulários de contato ou inscrição em
+        newsletters; Informações coletadas automaticamente pelo site, como endereço IP e comportamento de navegação
+        (cookies).</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">III. Uso das Informações</h2>
+      <p>As informações coletadas são utilizadas para: Processar doações e apoiar ações da ONG; Enviar atualizações,
+        notícias, newsletters e informações sobre eventos e campanhas; Melhorar a experiência no site e otimizar nossos
+        serviços; Garantir comunicação clara e personalizada com os usuários.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">IV. Compartilhamento de Informações</h2>
+      <p>Os dados dos usuários não são vendidos a terceiros. Podemos compartilhar informações com: Parceiros e
+        fornecedores confiáveis, exclusivamente para viabilizar serviços (como plataformas de pagamento e envio de
+        e-mails); Autoridades legais, quando exigido por lei.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">V. Segurança das Informações</h2>
+      <p>Nosso site pode utilizar cookies para: Melhorar a experiência de navegação; Analisar o tráfego e desempenho do
+        site; Personalizar conteúdo e comunicação. Os usuários podem gerenciar ou desativar cookies diretamente no
+        navegador.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">VI. Cookies e Tecnologias Semelhantes</h2>
+      <p>Reservamo-nos o direito de atualizar esta política periodicamente. A versão mais recente estará sempre
+        disponível nesta página.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">VII. Direitos Autorais e Créditos</h2>
+      <p>Todo o conteúdo presente no site Protetores de Animais Bastos, incluindo textos, imagens, gráficos, ícones e
+        logotipos, é protegido por direitos autorais. O uso, reprodução ou distribuição sem autorização expressa da ONG
+        é proibido. Alguns conteúdos, como ícones, imagens e recursos gráficos, podem ser obtidos de fontes externas.
+        Sempre que utilizamos materiais de terceiros, fornecemos os devidos créditos aos autores ou plataformas,
+        garantindo transparência e respeito à propriedade intelectual. Exemplos de fontes utilizadas podem incluir:
+        Flaticon – ícones; Unsplash – imagens gratuitas de alta qualidade; Pixabay – imagens e ilustrações livres de
+        direitos autorais. O uso desses conteúdos segue as respectivas licenças, que podem exigir atribuição ou proibir
+        uso comercial. Sempre que houver dúvidas sobre a utilização de qualquer material do site, entre em contato
+        conosco para orientações.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">VIII. Contato</h2>
+      <p>Se tiver dúvidas ou quiser exercer seus direitos relacionados à privacidade, entre em contato conosco: <a
+          href="mailto:bastosprotetoresanimais@gmail.com"
+          class="text-blue-600 underline">bastosprotetoresanimais@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <!-- Fim Corpo da Página -->
+
+  <!-- Rodapé -->
+  <footer class="bg-gray-100 text-center p-4 text-sm text-gray-600 mt-8 border-t">
+    <p>© 2025 Associação dos Protetores de Animais de Bastos</p>
+    <p>
+      Ícones de pata criados por
+      <a href="https://www.flaticon.com/br/icones-gratis/pata" title="pata ícones" target="_blank"
+        rel="noopener noreferrer">
+        Good Ware - Flaticon
+      </a>
+    </p>
+  </footer>
+  <script src="scripts.js"></script>
+</body>
+
+</html>
